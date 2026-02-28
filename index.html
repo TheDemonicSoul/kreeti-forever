@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreeti & Me Forever 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 70px;
+    font-size: 24px;
+    padding: 0 20px;
+}
+
+button {
+    padding: 14px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+/* Glowing YES button */
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    left: 30%;
+    top: 55%;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #fff; }
+    to { box-shadow: 0 0 25px #ff4d6d; }
+}
+
+#noBtn {
+    background-color: #444;
+    color: white;
+    left: 55%;
+    top: 55%;
+}
+
+#message, #story, #counter {
+    display: none;
+    padding: 15px;
+    max-width: 90%;
+}
+
+#message { margin-top: 80px; font-size: 18px; }
+#story { font-size: 22px; margin-top: 20px; }
+#counter { margin-top: 15px; font-size: 18px; }
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">KREETI 💕<br>Will you be my girlfriend? 🥺</h1>
+
+<button id="yesBtn" onclick="sayYes()">YES 💖</button>
+<button id="noBtn" ontouchstart="moveNo()" onmouseover="moveNo()">NO 😜</button>
+
+<div id="message"></div>
+<div id="story">💞 Our Story Starts Here 💞</div>
+<div id="counter"></div>
+
+<script>
+
+let startDate;
+
+// If already saved, load automatically
+window.onload = function() {
+    let savedDate = localStorage.getItem("loveStartDate");
+    if (savedDate) {
+        startDate = new Date(savedDate);
+        showLoveScreen();
+        startCounter();
+    }
+};
+
+function moveNo() {
+    var noBtn = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function sayYes() {
+    if (!localStorage.getItem("loveStartDate")) {
+        startDate = new Date();
+        localStorage.setItem("loveStartDate", startDate);
+    } else {
+        startDate = new Date(localStorage.getItem("loveStartDate"));
+    }
+
+    showLoveScreen();
+    startCounter();
+}
+
+function showLoveScreen() {
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+    document.getElementById("question").style.display = "none";
+
+    let messageBox = document.getElementById("message");
+    messageBox.style.display = "block";
+
+    messageBox.innerHTML =
+        "Kreeti 💖<br><br>" +
+        "From this moment on, it's officially us. 🥰<br><br>" +
+        "I promise to protect your smile, support your dreams, " +
+        "and stay beside you through everything life brings.<br><br>" +
+        "This isn't just a yes... it's the start of our forever. 💞";
+
+    document.getElementById("story").style.display = "block";
+    document.getElementById("counter").style.display = "block";
+
+    startHearts();
+}
+
+function startCounter() {
+    setInterval(function() {
+        let now = new Date();
+        let diff = now - startDate;
+
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        let minutes = Math.floor((diff / (1000 * 60)) % 60);
+        let seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("counter").innerHTML =
+            "💕 We've been together for:<br>" +
+            days + " days " + hours + " hours " +
+            minutes + " minutes " + seconds + " seconds 💖";
+    }, 1000);
+}
+
+function startHearts() {
+    setInterval(function () {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(function () {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
